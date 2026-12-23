@@ -24,3 +24,5 @@
 .portrait-cutout{overflow:visible;filter:drop-shadow(8px 12px 0 #292a2420) drop-shadow(0 16px 20px #35332430)}
 @media(max-width:760px){.hero-main h2 br:first-of-type{display:initial}.hero-main h2{font-size:39px;line-height:1.02}}
 .reveal-ready{opacity:0;translate:0 23px;transition:opacity .72s cubic-bezier(.2,.8,.2,1),translate .72s cubic-bezier(.2,.8,.2,1)}.reveal-ready.revealed{opacity:1;translate:0 0}.projects .project:nth-child(even){transition-delay:.09s}@media(prefers-reduced-motion:reduce){.reveal-ready{opacity:1!important;translate:none!important}}
+/* Keep the chapter stamp within the portrait, clear of the skills heading. */
+@media(min-width:761px){.chapter-badge{right:6%;top:16%}.hero-right{padding-left:12px}}
