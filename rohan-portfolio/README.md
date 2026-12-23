@@ -17,4 +17,4 @@ Import the repository into Vercel with framework preset **Other**, root director
 The portrait belongs to Rohan; do not reuse it without permission.
 
 ## Typography & motion
-Self-hosted Anton, Manrope and Caveat Brush (SIL Open Font License; Latin subsets in assets/fonts with licenses). Scroll-driven landscape parallax, masked text and image reveals, reading progress, section navigation, swipeable project gallery, and a pausable ticker. The original portrait and full project/hackathon archive remain unchanged.
+Self-hosted Anton, Manrope and Caveat Brush (SIL Open Font License; Latin subsets in assets/fonts with licenses). Scroll-driven background name, masked text and image reveals, reading progress, section navigation, swipeable project gallery, and a pausable ticker. The original portrait and full project/hackathon archive remain unchanged. Large interactive skill panels and original code-drawn pixel characters replace the illustrated landscape.
