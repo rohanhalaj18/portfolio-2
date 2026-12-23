@@ -71,3 +71,47 @@ body{background:#fff}body::before{opacity:.06}.nav{background:#102b24;color:#fff
 @media(max-width:760px){.nav{top:7px;margin-top:7px;width:calc(100% - 24px);padding:0 14px;height:56px;gap:9px}.nav.is-scrolled{height:52px}.nav nav{gap:10px}.nav .wordmark img{width:22px}.nav .wordmark{font-size:20px}.manga-hero{padding-top:24px}.manga-hero h1,.name-echo{font-size:clamp(50px,14vw,104px);letter-spacing:-.025em}.name-echo{bottom:-38px;inset-inline:-3%;-webkit-text-stroke:.7px #00815f22}.hero-main .portrait-stage{margin-top:-5px}.hero-right .skill-ticket{border-radius:6px;padding:8px 9px}.hero-right{padding-left:0}.hero-status{margin-top:11px}.anime-crew{margin-top:14px;display:flex;align-items:center;gap:14px;padding-top:8px}.crew-caption{width:100px;line-height:1.4}.crew-buttons{gap:7px;height:59px;min-height:0}.crew-message{font-size:10px;max-width:135px}.skills-section{padding:50px 0}.skills-heading{grid-template-columns:1fr;gap:14px;margin-bottom:23px}.skills-heading h2{font-size:39px!important}.skills-heading>p{font-size:13px;line-height:1.5;margin:0;max-width:95%}.skill-panels{gap:9px}.skill-panel{border-radius:11px 11px 4px 4px}.skill-panel summary{grid-template-columns:37px 23px 1fr 28px;gap:8px;padding:14px 11px}.panel-icon{width:34px;height:34px;border-radius:8px;box-shadow:0 3px 0 #102b2435}.panel-icon svg{width:22px;height:22px}.panel-num{font-size:9px}.panel-title{font-size:20px}.panel-toggle{width:26px;height:26px;font-size:20px}.skill-panel-body{grid-template-columns:1fr;gap:8px;padding:0 16px 19px}.panel-label{text-align:left;margin:0}.skill-panel-body>div{padding-left:11px}.skill-panel-body h3{font-size:19px}.skill-panel-body>div>p{font-size:13px}.panel-tags span{font-size:10px;padding:4px 8px}.panel-link{margin-top:14px}}
 @media(max-width:360px){.nav nav{gap:7px}.manga-hero h1,.name-echo{font-size:13.4vw}.crew-message{max-width:104px}.panel-title{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.manga-hero h1 .name-first,.manga-hero h1 .name-last,.crew-member.jumping .sprite,.skill-panel[open] .skill-panel-body{animation:none!important}.name-echo{transform:none!important}.skills-section::before{translate:none!important}}
+
+/* Angled, large editorial ticker and interactive 3D guest. */
+.ribbon-shell{position:relative;overflow:hidden;padding:32px 0 34px;display:grid;align-items:center;min-height:124px;background:linear-gradient(90deg,#edf6f1 0%,#fff 72%)}
+.ribbon-shell .ticker{width:106%;margin-left:-3%;transform:rotate(-1.9deg);padding:16px 6% 17px 0;border:0;box-shadow:0 5px 14px #102b241c;overflow:hidden}
+.ribbon-shell .ticker-track{animation-duration:17s}
+.ribbon-shell .ticker-track span{font:700 clamp(18px,1.65vw,25px)/1.25 var(--sans);letter-spacing:.015em;padding-right:24px}
+.ribbon-shell .ticker-track i{margin:0 30px;font-size:1.15em}
+.ribbon-shell .ticker-toggle{right:3%;width:44px;background:#102b24}
+.skills-section{padding-top:52px}
+.eren-guest{margin-top:18px;padding-top:10px;border-top:1px solid var(--line)}
+.eren-guest .crew-caption{margin:0 0 6px;display:block;color:var(--muted)}
+.eren-card{--eren-rx:0deg;--eren-ry:0deg;display:grid;grid-template-columns:100px 1fr;position:relative;width:100%;min-height:93px;gap:12px;border:1px solid #d2e3da;background:#f4faf7;border-radius:10px;color:var(--ink);text-align:left;padding:0;cursor:pointer;transform:perspective(550px) rotateX(var(--eren-rx)) rotateY(var(--eren-ry));transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.75,.2,1),box-shadow .25s}
+.eren-card:hover,.eren-card:focus-visible{box-shadow:0 12px 25px #102b2425}
+.eren-card-image{display:block;position:relative;overflow:hidden;border-radius:9px 0 0 9px;min-height:93px}
+.eren-card-image img{width:100%;height:100%;object-fit:cover;object-position:50% 27%;display:block;scale:1.1;transition:scale .35s cubic-bezier(.2,.75,.2,1)}
+.eren-card:hover .eren-card-image img{scale:1.2}
+.eren-card-copy{min-width:0;align-self:center;display:flex;flex-direction:column;line-height:1.25;padding:8px 8px 8px 0;transform:translateZ(20px)}
+.eren-card-copy small{font:8px var(--mono);color:var(--muted);letter-spacing:.05em}
+.eren-card-copy strong{font-size:17px;font-weight:800;letter-spacing:-.06em;margin:4px 0}
+.eren-card-copy>span{font:10px var(--mono);color:#00815f}
+.eren-card-copy b{font-size:15px;margin-left:5px}
+.eren-mini-credit{font:9px var(--mono);display:block;margin-top:5px;color:var(--muted)}.eren-mini-credit a{text-decoration:underline}
+.eren-dialog{position:fixed;max-width:min(970px,calc(100vw - 32px));width:970px;max-height:calc(100dvh - 32px);padding:0;border:1px solid #bdd8cb;border-radius:18px;color:#102b24;background:#fff;box-shadow:0 26px 90px #102b2450;overflow:auto;z-index:100}
+.eren-dialog[open]{animation:eren-dialog-in .32s cubic-bezier(.2,.75,.2,1)}
+.eren-dialog::backdrop{background:#102b24b5;backdrop-filter:blur(5px)}
+.eren-dialog-inner{padding:26px}
+.eren-dialog-header{display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.eren-dialog h2{font:400 clamp(38px,6vw,69px)/1 Anton,Impact,sans-serif;letter-spacing:-.025em;margin:0}.eren-dialog h2 span{color:#00815f}
+.eren-dialog .eyebrow{margin-bottom:9px}.eren-close{border:1px solid #cbded3;background:#f0f8f3;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:27px;cursor:pointer;flex-shrink:0}
+.eren-modal-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px}
+.eren-render,.eren-viewer-slot{position:relative;border:1px solid #d2e3da;border-radius:10px;overflow:hidden;min-height:300px;background:#edf6f1}
+.eren-render img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.eren-render p{position:absolute;bottom:0;left:0;right:0;margin:0;background:#102b24e8;color:#fff;padding:10px 13px;font:11px var(--mono)}
+.eren-card-badge{position:absolute;top:13px;left:13px;background:#fff;color:#102b24;font:10px var(--mono);padding:5px 9px;border-radius:3px}
+.eren-viewer-placeholder{display:flex;flex-direction:column;height:100%;min-height:300px;align-items:center;justify-content:center;padding:22px;text-align:center}
+.eren-viewer-placeholder>span{font:400 70px/1 Anton,Impact,sans-serif;color:#00815f}
+.eren-viewer-placeholder>p{margin:10px 0;font-size:13px}.eren-viewer-placeholder .button{cursor:pointer;margin-top:8px;background:#00815f;border-color:#00815f;color:#fff}
+.eren-viewer-placeholder .eren-privacy{font:10px var(--mono);max-width:230px;color:#52645b}
+.eren-frame{border:0;width:100%;height:100%;min-height:300px;display:block}.eren-frame[hidden],.eren-viewer-placeholder[hidden]{display:none}
+.eren-credit{display:flex;align-items:start;justify-content:space-between;gap:18px;padding-top:16px;font-size:11px;color:#52645b;line-height:1.45}.eren-credit p{margin:0;max-width:630px}.eren-credit a{text-decoration:underline;color:#00815f}.eren-credit>a{white-space:nowrap}
+@keyframes eren-dialog-in{from{opacity:0;translate:0 20px;scale:.985}to{opacity:1;translate:0 0;scale:1}}
+@media(max-width:1000px){.eren-card{grid-template-columns:78px 1fr;min-height:79px;gap:8px}.eren-card-image{min-height:79px}.eren-card-copy strong{font-size:16px}}
+@media(max-width:760px){.ribbon-shell{padding:21px 0 24px;min-height:91px}.ribbon-shell .ticker{width:108%;margin-left:-4%;padding:11px 8% 12px 0;transform:rotate(-2.5deg)}.ribbon-shell .ticker-track{animation-duration:17s}.ribbon-shell .ticker-track span{font-size:17px}.ribbon-shell .ticker-track i{margin:0 18px}.ribbon-shell .ticker-toggle{right:4%;width:34px}.skills-section{padding-top:32px}.eren-guest{margin-top:14px}.eren-card{grid-template-columns:86px 1fr;max-width:340px;min-height:82px}.eren-card-image{min-height:82px}.eren-card-copy strong{font-size:17px}.eren-dialog-inner{padding:17px}.eren-modal-grid{grid-template-columns:1fr}.eren-render,.eren-viewer-slot{min-height:240px}.eren-viewer-placeholder,.eren-frame{min-height:240px}.eren-dialog-header{margin-bottom:13px}.eren-credit{display:block}.eren-credit>a{display:inline-block;margin-top:7px}}
+@media(prefers-reduced-motion:reduce){.ribbon-shell .ticker-track{animation:none!important}.eren-card{transform:none!important;transition:none!important}.eren-card-image img{scale:1!important;transition:none!important}.eren-dialog[open]{animation:none!important}}

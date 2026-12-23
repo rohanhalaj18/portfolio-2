@@ -18,3 +18,6 @@ The portrait belongs to Rohan; do not reuse it without permission.
 
 ## Typography & motion
 Self-hosted Anton, Manrope and Caveat Brush (SIL Open Font License; Latin subsets in assets/fonts with licenses). Scroll-driven background name, masked text and image reveals, reading progress, section navigation, swipeable project gallery, and a pausable ticker. The original portrait and full project/hackathon archive remain unchanged. Large interactive skill panels and original code-drawn pixel characters replace the illustrated landscape.
+
+## Eren Yeager artwork
+The artist's unmodified JPEG render and optional Sketchfab viewer come from [AoT - Eren Yeager S4 (Default) 3D Model by HiGuys920](https://sketchfab.com/3d-models/aot-eren-yeager-s4-default-3d-model-bbab678c69694edfa93e223573cc44f7), licensed CC BY 4.0. Preview: https://media.sketchfab.com/models/bbab678c69694edfa93e223573cc44f7/thumbnails/0ffabefc73a14374a356d9b1e55f5372/5b655c14eefe448b90450325d25b7851.jpeg . The character is fan artwork, not an official affiliation. The viewer loads only on request, and the render remains an accessible fallback if web graphics are unavailable.
