@@ -208,3 +208,33 @@ body{background:#fff}body::before{opacity:.06}.nav{background:#102b24;color:#fff
 .pointer-halo.is-pressed .pointer-halo-ring{scale:.65}
 @media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){.pointer-halo{display:block}}
 @media(prefers-reduced-motion:reduce),(forced-colors:active){.pointer-halo{display:none!important}}
+
+/* First-visit explorer guide, inspired by a small non-blocking game quest HUD. */
+.quest-guide[hidden],.quest-done[hidden],#guide-replay[hidden]{display:none!important}
+.quest-guide{position:fixed;z-index:90;right:clamp(14px,2.9vw,45px);bottom:clamp(15px,2.7vw,38px);width:min(328px,calc(100vw - 30px));padding:12px 15px 10px;color:#fff;background:#102b24;border:1px solid #7dc6a8;border-radius:13px;box-shadow:0 12px 28px #102b2433;pointer-events:none;animation:quest-in .55s cubic-bezier(.22,1,.36,1) both}
+.quest-top,.quest-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quest-label{display:flex;gap:6px;align-items:center;color:#b3e7cf;font:10px/1.3 var(--mono);letter-spacing:.02em}
+.quest-label i{width:6px;height:6px;border-radius:50%;background:#a0e1c5;box-shadow:0 0 0 3px #a0e1c522}
+.quest-label span{margin-left:5px;color:#fff}
+.quest-skip,.quest-done{pointer-events:auto;border:0;background:transparent;color:#fff;white-space:nowrap;cursor:pointer;font:700 11px var(--sans);padding:4px 2px}
+.quest-skip:hover,.quest-done:hover{color:#a0e1c5}
+.quest-body{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:center;gap:12px;padding:10px 0}
+.quest-icon{width:40px;height:40px;border-radius:8px;border:1px solid #a0e1c565;background:#00815f;display:grid;place-items:center;font:22px/1 var(--sans);color:#fff}
+.quest-body strong{font:800 18px/1.18 var(--sans);letter-spacing:-.04em;color:#fff;display:block}
+.quest-body p{font:12px/1.42 var(--sans);color:#e3f3e9;margin:4px 0 0}
+.quest-progress{display:flex;gap:4px;align-items:center;flex:1}
+.quest-progress i{width:22px;height:3px;border-radius:3px;background:#ffffff25;transition:background .25s,width .25s}
+.quest-progress .is-done{background:#a0e1c5}
+.quest-progress .is-current{background:#a0e1c5;width:34px}
+.quest-done{background:#00815f;border-radius:14px;padding:6px 10px;line-height:1}
+.quest-done:hover{background:#a0e1c5;color:#102b24}
+.quest-guide[data-stage="0"] .quest-icon{animation:quest-arrow 1.3s ease-in-out 3}
+.quest-body.quest-enter{animation:quest-step-in .35s cubic-bezier(.22,1,.36,1) both}
+.footer-bottom-links{display:flex;gap:19px;align-items:center;flex-wrap:wrap}
+#guide-replay{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;padding:0}
+#guide-replay:hover{color:#a0e1c5;text-decoration:underline}
+@keyframes quest-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes quest-step-in{from{opacity:0;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes quest-arrow{0%,100%{translate:0 0}50%{translate:0 3px}}
+@media(max-width:760px){.quest-guide{right:10px;bottom:max(10px,env(safe-area-inset-bottom));width:min(308px,calc(100vw - 20px));padding:9px 12px 8px}.quest-body{grid-template-columns:32px 1fr;gap:8px;padding:8px 0}.quest-icon{width:32px;height:32px;font-size:18px}.quest-body strong{font-size:16px}.quest-body p{font-size:11px}.quest-skip{padding:5px 3px;min-height:26px}.quest-done{min-height:27px}.footer-bottom-links{gap:10px;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){.quest-guide,.quest-guide .quest-icon,.quest-body.quest-enter{animation:none!important}.quest-progress i{transition:none}}

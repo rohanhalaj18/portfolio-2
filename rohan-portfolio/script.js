@@ -117,3 +117,49 @@ if(archiveToggle&&archiveCards.length>6){
  window.addEventListener('scroll',()=>{if(visible&&!pressed)updateTarget();},{passive:true});
  supported.addEventListener('change',hide);
 })();
+
+/* Show a progressive, dismissible walkthrough on a visitor's first visit. */
+(()=>{
+ const guide=document.getElementById('quest-guide'),replay=document.getElementById('guide-replay');
+ const storageKey='rohan-portfolio-explorer-v1';
+ const isFine=matchMedia('(any-hover: hover) and (any-pointer: fine)');
+ const steps=[
+  {icon:'↓',title:'Scroll to explore',copy:'Start your journey. Scroll down to discover my work.'},
+  {icon:'+',title:'Open a skill',copy:()=>isFine.matches?'Hover over a skill banner to reveal more.':'Tap a skill banner to reveal more.'},
+  {icon:'↔',title:'Explore the cards',copy:()=>isFine.matches?'Use the arrows to browse projects. Select a card link for the code.':'Swipe sideways or use the arrows to browse projects.'},
+  {icon:'↗',title:'Unlock the archive',copy:'Choose “Explore all 14 projects” to see the rest.'}
+ ];
+ const sectionIds=['focus','work','archive'];
+ const stageIndicator=document.getElementById('quest-step'),title=document.getElementById('quest-title'),copy=document.getElementById('quest-copy');
+ const icon=guide.querySelector('.quest-icon'),body=guide.querySelector('.quest-body'),progress=[...guide.querySelectorAll('.quest-progress i')],done=guide.querySelector('.quest-done');
+ let active=false,current=-1,scheduled=0;
+ function markSeen(){try{localStorage.setItem(storageKey,'1');}catch(_){}}
+ function alreadySeen(){try{return localStorage.getItem(storageKey)==='1';}catch(_){return false;}}
+ function stop(){active=false;guide.hidden=true;markSeen();if(scheduled){cancelAnimationFrame(scheduled);scheduled=0;}}
+ function render(index){
+  const s=steps[index];current=index;guide.dataset.stage=String(index);
+  stageIndicator.textContent=String(index+1).padStart(2,'0')+' / 04';
+  icon.textContent=s.icon;title.textContent=s.title;copy.textContent=typeof s.copy==='function'?s.copy():s.copy;
+  progress.forEach((el,i)=>{el.classList.toggle('is-done',i<index);el.classList.toggle('is-current',i===index);});
+  done.hidden=index!==steps.length-1;
+  body.classList.remove('quest-enter');void body.offsetWidth;body.classList.add('quest-enter');
+ }
+ function check(){
+  scheduled=0;if(!active)return;
+  const line=window.innerHeight*.76;
+  if(document.getElementById('about').getBoundingClientRect().top<window.innerHeight*.5){stop();return;}
+  let next=0;sectionIds.forEach((id,i)=>{if(document.getElementById(id).getBoundingClientRect().top<=line)next=i+1;});
+  if(next>current)render(next);
+ }
+ function queue(){if(active&&!scheduled)scheduled=requestAnimationFrame(check);}
+ function start(reset=false){
+  if(reset)window.scrollTo({top:0,behavior:'instant'});
+  current=-1;active=true;guide.hidden=false;markSeen();check();
+ }
+ guide.querySelector('.quest-skip').addEventListener('click',stop);done.addEventListener('click',stop);
+ replay.hidden=false;replay.addEventListener('click',()=>start(true));
+ window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue,{passive:true});
+ isFine.addEventListener('change',()=>{if(active&&current>=0)render(current);});
+ window.addEventListener('keydown',e=>{if(active&&e.key==='Escape')stop();});
+ if(!alreadySeen()||new URLSearchParams(location.search).get('guide')==='1')start();
+})();
