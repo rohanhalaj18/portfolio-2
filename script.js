@@ -37,14 +37,6 @@ prevButton.addEventListener('click',()=>moveGallery(-1));nextButton.addEventList
 tickerButton.addEventListener('click',()=>{const paused=ticker.classList.toggle('is-paused');tickerButton.setAttribute('aria-pressed',String(paused));tickerButton.setAttribute('aria-label',paused?'Play moving ribbon':'Pause moving ribbon');tickerButton.textContent=paused?'▶':'Ⅱ';});
 
 const focusPanels=[...document.querySelectorAll('.skill-panel')];focusPanels.forEach(panel=>panel.addEventListener('toggle',()=>{if(panel.open)focusPanels.forEach(other=>{if(other!==panel)other.open=false})}));document.querySelectorAll('.skill-ticket[href^="#focus-"]').forEach(link=>link.addEventListener('click',()=>{const detail=document.querySelector(link.hash);if(detail)detail.open=true;}));
-const erenCard=document.querySelector('.eren-card'),erenDialog=document.querySelector('#eren-dialog'),erenClose=document.querySelector('.eren-close'),erenLoad=document.querySelector('.eren-load'),erenFrame=document.querySelector('.eren-frame'),erenPlaceholder=document.querySelector('.eren-viewer-placeholder');
-function resetEren(){erenCard.style.setProperty('--eren-rx','0deg');erenCard.style.setProperty('--eren-ry','0deg')}
-erenCard.addEventListener('pointermove',e=>{if(reduced.matches||e.pointerType==='touch')return;const box=erenCard.getBoundingClientRect();const x=clamp((e.clientX-box.left)/box.width,0,1),y=clamp((e.clientY-box.top)/box.height,0,1);erenCard.style.setProperty('--eren-rx',((.5-y)*15).toFixed(2)+'deg');erenCard.style.setProperty('--eren-ry',((x-.5)*22).toFixed(2)+'deg')});
-erenCard.addEventListener('pointerleave',resetEren);erenCard.addEventListener('blur',resetEren);erenCard.addEventListener('click',()=>{resetEren();erenDialog.showModal();erenClose.focus()});
-erenClose.addEventListener('click',()=>erenDialog.close());erenDialog.addEventListener('click',e=>{if(e.target===erenDialog)erenDialog.close()});
-erenLoad.addEventListener('click',()=>{const spin=reduced.matches?'0':'0.15';erenFrame.src='https://sketchfab.com/models/bbab678c69694edfa93e223573cc44f7/embed?autostart=1&autospin='+spin+'&hint=2&animation_autoplay=0&dnt=1';erenFrame.hidden=false;erenPlaceholder.hidden=true;erenFrame.focus()});
-erenDialog.addEventListener('close',()=>{erenFrame.removeAttribute('src');erenFrame.hidden=true;erenPlaceholder.hidden=false;erenCard.focus()});
-
 /* The focus banners expand on intentional mouse hover. Touch and keyboard keep native disclosure behavior. */
 const hoverEnabled=matchMedia('(any-hover: hover) and (any-pointer: fine)');
 focusPanels.forEach(panel=>{
