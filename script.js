@@ -54,3 +54,16 @@ focusPanels.forEach(panel=>{
   lastPointer='';
  });
 });
+
+/* Keep the first six archive projects immediately visible; the full archive is one click away. */
+const archiveToggle=document.querySelector('.archive-toggle'),archiveCards=[...document.querySelectorAll('.archive-card')];
+if(archiveToggle&&archiveCards.length>6){
+ const archiveLabel=archiveToggle.querySelector('span');
+ function setArchive(expanded){
+  archiveCards.forEach((card,index)=>{card.hidden=!expanded&&index>=6;});
+  archiveToggle.setAttribute('aria-expanded',String(expanded));
+  archiveLabel.textContent=expanded?'Show fewer projects':'Explore all '+archiveCards.length+' projects';
+ }
+ archiveToggle.hidden=false;setArchive(false);
+ archiveToggle.addEventListener('click',()=>{const expanded=archiveToggle.getAttribute('aria-expanded')!=='true';setArchive(expanded);if(!expanded){document.querySelector('#archive').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});}});
+}
