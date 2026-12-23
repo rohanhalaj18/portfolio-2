@@ -44,3 +44,21 @@ erenCard.addEventListener('pointerleave',resetEren);erenCard.addEventListener('b
 erenClose.addEventListener('click',()=>erenDialog.close());erenDialog.addEventListener('click',e=>{if(e.target===erenDialog)erenDialog.close()});
 erenLoad.addEventListener('click',()=>{const spin=reduced.matches?'0':'0.15';erenFrame.src='https://sketchfab.com/models/bbab678c69694edfa93e223573cc44f7/embed?autostart=1&autospin='+spin+'&hint=2&animation_autoplay=0&dnt=1';erenFrame.hidden=false;erenPlaceholder.hidden=true;erenFrame.focus()});
 erenDialog.addEventListener('close',()=>{erenFrame.removeAttribute('src');erenFrame.hidden=true;erenPlaceholder.hidden=false;erenCard.focus()});
+
+/* The focus banners expand on intentional mouse hover. Touch and keyboard keep native disclosure behavior. */
+const hoverEnabled=matchMedia('(any-hover: hover) and (any-pointer: fine)');
+focusPanels.forEach(panel=>{
+ const summary=panel.querySelector('summary');let timer=0,lastPointer='';
+ const cancel=()=>{clearTimeout(timer);timer=0;};
+ summary.addEventListener('pointermove',e=>{
+  if(!hoverEnabled.matches||e.pointerType!=='mouse'||panel.open||timer)return;
+  timer=setTimeout(()=>{timer=0;if(summary.matches(':hover'))panel.open=true;},115);
+ });
+ summary.addEventListener('pointerleave',cancel);
+ summary.addEventListener('pointerdown',e=>{lastPointer=e.pointerType;cancel();});
+ summary.addEventListener('pointercancel',()=>{lastPointer='';cancel();});
+ summary.addEventListener('click',e=>{
+  if(hoverEnabled.matches&&lastPointer==='mouse'&&e.detail!==0){e.preventDefault();panel.open=true;}
+  lastPointer='';
+ });
+});
