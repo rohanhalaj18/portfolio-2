@@ -198,3 +198,13 @@ body{background:#fff}body::before{opacity:.06}.nav{background:#102b24;color:#fff
 @media(min-width:761px){.awards-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.awards-grid .award-ticket:last-child{grid-column:span 2}}
 @media(max-width:450px){.archive-grid{grid-template-columns:1fr}.archive-grid .archive-card{min-height:200px}.archive-card-top{padding:12px 15px}.archive-type{font-size:10px}.archive-symbol{width:30px;height:30px}.archive-card-copy{padding:15px 15px 48px}.archive-card-copy h3{font-size:21px}.archive-card-copy p{font-size:13px}.archive-card-copy .archive-stack{font-size:10px}.archive-card-action{left:15px;right:15px}}
+
+/* Pointer halo: follows the mouse, with restrained feedback on interactive elements. */
+.pointer-halo{position:fixed;top:0;left:0;z-index:100;pointer-events:none;width:0;height:0;opacity:0;transition:opacity 130ms ease;contain:layout style;display:none}
+.pointer-halo.is-visible{opacity:1}
+.pointer-halo-ring{position:absolute;top:0;left:0;width:30px;height:30px;translate:-50% -50%;border:1.5px solid #00815f;border-radius:50%;box-shadow:0 0 0 1px #ffffffb0;transition:width 230ms cubic-bezier(.22,1,.36,1),height 230ms cubic-bezier(.22,1,.36,1),background 200ms ease,border-color 200ms ease,scale 150ms cubic-bezier(.22,1,.36,1);background:transparent}
+.pointer-halo.is-interactive .pointer-halo-ring{width:49px;height:49px;background:#00815f17;border-color:#00815f}
+.pointer-halo.is-portrait .pointer-halo-ring{width:65px;height:65px;border-style:dashed;background:#ffffff10}
+.pointer-halo.is-pressed .pointer-halo-ring{scale:.65}
+@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){.pointer-halo{display:block}}
+@media(prefers-reduced-motion:reduce),(forced-colors:active){.pointer-halo{display:none!important}}
