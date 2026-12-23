@@ -14,3 +14,12 @@ reduced.addEventListener('change',reset);
 const filters=document.querySelectorAll('[data-filter]');
 const projects=document.querySelectorAll('[data-category]');
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(other=>{const active=other===b;other.classList.toggle('active',active);other.setAttribute('aria-pressed',String(active));});projects.forEach(p=>{p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter;});}));
+// Progressive enhancement: content is visible even with JavaScript disabled.
+if (!reduced.matches && 'IntersectionObserver' in window) {
+ const revealTargets=document.querySelectorAll('.project, .proof-inner, .about-copy, .milestone');
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target);}
+ }),{threshold:.12});
+ revealTargets.forEach(el=>{el.classList.add('reveal-ready');observer.observe(el);});
+ reduced.addEventListener('change',e=>{if(e.matches){observer.disconnect();revealTargets.forEach(el=>el.classList.add('revealed'));}});
+}

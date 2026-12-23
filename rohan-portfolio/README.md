@@ -1,17 +1,17 @@
-# Rohan Halaj — Portfolio
+# Rohan Halaj — Portfolio, Chapter 01
 
-A quiet, anime-inspired personal portfolio with mouse-driven 3D portrait depth, touch interaction, responsive layouts, original project illustrations, and reduced-motion support. No framework, external scripts, or build step required.
+A portrait-first, manga-inspired developer portfolio. Original photograph clipped in an SVG silhouette; CSS perspective and pointer/touch interaction create layered depth. Animated orbit, floating leaves, marquee, skill tickets and scroll reveals. Project filters, keyboard support and a reduced-motion mode included.
 
-## Local preview
-Run `python3 -m http.server 8000` at the repository root, then open http://localhost:8000.
+## Run locally
+Run `python3 -m http.server 8000` here, then open http://localhost:8000.
 
-## Deploy on Vercel
-Import this repository into Vercel. Choose **Other** as the framework preset. Leave Build Command and Output Directory unset, with the repository root as Root Directory. Deploy. Subsequent pushes to the production branch trigger deployments after connecting GitHub.
+## Vercel
+Import the repository into Vercel with framework preset **Other**, root directory `./`, and no build command or output override. The site uses static HTML/CSS/JS and requires no API keys. Vercel will deploy subsequent production-branch commits.
 
 ## Edit
-- `index.html`: personal information, projects and links
-- `style.css`: theme, layout and motion
-- `script.js`: portrait tilt and project filters
-- `assets/portrait.png`: portrait (replace with a new photo under the same name)
+- `index.html`: personal information, projects, inline SVG illustrations and portrait mask
+- `style.css`: typography, layout, responsive styles and animations
+- `script.js`: 3D perspective tilt, project filters and scroll reveals
+- `assets/portrait.png`: original personal portrait; if replacing the image, adjust the inline SVG clip path to match the new silhouette
 
-The photograph is Rohan's personal portrait; do not reuse it without permission. Project artwork and UI are original illustrations.
+The portrait belongs to Rohan; do not reuse it without permission.
