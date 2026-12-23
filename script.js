@@ -14,12 +14,24 @@ reduced.addEventListener('change',reset);
 const filters=document.querySelectorAll('[data-filter]');
 const projects=document.querySelectorAll('[data-category]');
 filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(other=>{const active=other===b;other.classList.toggle('active',active);other.setAttribute('aria-pressed',String(active));});projects.forEach(p=>{p.hidden=b.dataset.filter!=='all'&&p.dataset.category!==b.dataset.filter;});}));
-// Progressive enhancement: content is visible even with JavaScript disabled.
-if (!reduced.matches && 'IntersectionObserver' in window) {
- const revealTargets=document.querySelectorAll('.project, .proof-inner, .about-copy, .milestone');
- const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-  if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target);}
- }),{threshold:.12});
- revealTargets.forEach(el=>{el.classList.add('reveal-ready');observer.observe(el);});
- reduced.addEventListener('change',e=>{if(e.matches){observer.disconnect();revealTargets.forEach(el=>el.classList.add('revealed'));}});
-}
+
+const doc=document.documentElement,nav=document.querySelector('.nav'),hero=document.querySelector('.manga-hero'),scene=document.querySelector('.chapter-scene'),gallery=document.querySelector('.projects'),metric=document.querySelector('.metric'),count=document.querySelector('.gallery-count'),prevButton=document.querySelector('.gallery-prev'),nextButton=document.querySelector('.gallery-next'),ticker=document.querySelector('.ticker'),tickerButton=document.querySelector('.ticker-toggle');
+doc.classList.add('motion-enhanced');
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+const sections=[...document.querySelectorAll('section[id]'),document.querySelector('footer[id]')].filter(Boolean);
+const navLinks=[...document.querySelectorAll('.nav nav a')];
+let scrollFrame=0;
+function paintScroll(){scrollFrame=0;const y=window.scrollY,view=innerHeight,total=Math.max(1,doc.scrollHeight-view);doc.style.setProperty('--reading',(y/total).toFixed(4));nav.classList.toggle('is-scrolled',y>28);
+let active=sections[0];for(const s of sections){if(s.getBoundingClientRect().top<view*.36)active=s}navLinks.forEach(a=>{let on=a.hash==='#'+active.id;a.classList.toggle('is-current',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+if(!reduced.matches){const hr=hero.getBoundingClientRect();hero.style.setProperty('--hero-scroll',clamp(-hr.top/hr.height,0,1).toFixed(3));const sr=scene.getBoundingClientRect();scene.style.setProperty('--scene-shift',clamp((view*.5-sr.top-sr.height*.5)/view,-1,1).toFixed(3));for(const p of projects){if(p.hidden)continue;const a=p.getBoundingClientRect();p.style.setProperty('--art-shift',clamp((view*.5-a.top-a.height*.5)/view,-1,1).toFixed(3));}}}
+function onScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(paintScroll)}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});onScroll();
+if(!reduced.matches&&'IntersectionObserver' in window){const targets=[...document.querySelectorAll('.section-head h2,.about h2,.proof h2,.footer h2,.scene-content strong,.archive-head h3,.proof-copy,.metric,.about-copy,.project-info,.archive-row,.award-entry,.milestone,.contact-links,.project-art')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target);}}),{threshold:.09});
+targets.forEach((el,i)=>{el.classList.add(el.matches('h2,.scene-content strong,.archive-head h3')?'motion-wipe':el.matches('.project-art')?'ink-wipe':'motion-reveal');el.style.setProperty('--delay',(i%3*65)+'ms');observer.observe(el);});
+const countObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;e.target.dataset.counted='true';countObserver.unobserve(e.target);}),{threshold:.3});countObserver.observe(metric);
+reduced.addEventListener('change',e=>{if(e.matches){observer.disconnect();countObserver.disconnect();targets.forEach(el=>el.classList.add('revealed'));}});}
+function visibleProjects(){return [...projects].filter(p=>!p.hidden);}
+function updateGallery(){const list=visibleProjects(),left=gallery.getBoundingClientRect().left;let index=0;let best=Infinity;list.forEach((p,i)=>{const dist=Math.abs(p.getBoundingClientRect().left-left);if(dist<best){best=dist;index=i}});count.textContent=String(index+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0');prevButton.disabled=gallery.scrollLeft<=2;nextButton.disabled=gallery.scrollLeft>=gallery.scrollWidth-gallery.clientWidth-2;}
+function moveGallery(dir){const p=visibleProjects()[0];if(!p)return;const gap=parseFloat(getComputedStyle(gallery).columnGap)||0;gallery.scrollBy({left:dir*(p.getBoundingClientRect().width+gap),behavior:reduced.matches?'instant':'smooth'});}
+prevButton.addEventListener('click',()=>moveGallery(-1));nextButton.addEventListener('click',()=>moveGallery(1));gallery.addEventListener('scroll',updateGallery,{passive:true});window.addEventListener('resize',updateGallery);filters.forEach(b=>b.addEventListener('click',()=>{gallery.scrollTo({left:0,behavior:'instant'});requestAnimationFrame(updateGallery)}));gallery.addEventListener('keydown',e=>{if(e.target!==gallery)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveGallery(e.key==='ArrowRight'?1:-1)}});updateGallery();
+tickerButton.addEventListener('click',()=>{const paused=ticker.classList.toggle('is-paused');tickerButton.setAttribute('aria-pressed',String(paused));tickerButton.setAttribute('aria-label',paused?'Play moving ribbon':'Pause moving ribbon');tickerButton.textContent=paused?'▶':'Ⅱ';});

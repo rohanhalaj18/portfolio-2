@@ -15,3 +15,6 @@ Import the repository into Vercel with framework preset **Other**, root director
 - `assets/portrait.png`: transparent personal portrait; adjust the SVG viewBox if the next photo has different framing
 
 The portrait belongs to Rohan; do not reuse it without permission.
+
+## Typography & motion
+Self-hosted Anton, Manrope and Caveat Brush (SIL Open Font License; Latin subsets in assets/fonts with licenses). Scroll-driven landscape parallax, masked text and image reveals, reading progress, section navigation, swipeable project gallery, and a pausable ticker. The original portrait and full project/hackathon archive remain unchanged.
