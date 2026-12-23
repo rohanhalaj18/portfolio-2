@@ -85,3 +85,15 @@ body{background:#fff}body::before{opacity:.06}.nav{background:#102b24;color:#fff
 /* Hover focus panels: preserve readable expansion and keyboard/touch behavior. */
 .skill-panel.motion-reveal.revealed{transition:background .28s ease,border-color .28s ease,opacity .65s ease-out,translate .8s cubic-bezier(.18,.8,.22,1)}
 @media(any-hover:hover) and (any-pointer:fine){.skill-panel:not([open]) summary:hover .panel-icon{rotate:0deg;scale:1.05}.skill-panel:not([open]) summary:hover .panel-toggle{scale:1.08}.panel-icon,.panel-toggle{transition:rotate .3s,scale .25s,background .3s}}
+
+/* Smooth accordion height in modern browsers, with the existing fade fallback. */
+@media (prefers-reduced-motion:no-preference){
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  .skill-panels{interpolate-size:allow-keywords}
+  .skill-panel::details-content{display:block;block-size:0;overflow:clip;opacity:0;content-visibility:hidden;transition:block-size 440ms cubic-bezier(.22,1,.36,1),opacity 300ms ease,content-visibility 440ms allow-discrete}
+  .skill-panel[open]::details-content{block-size:auto;opacity:1;content-visibility:visible}
+  .skill-panel[open] .skill-panel-body{animation:none}
+ }
+}
+.skill-panel summary .panel-title{transition:translate 300ms cubic-bezier(.22,1,.36,1)}
+@media(any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference){.skill-panel summary:hover .panel-title{translate:6px 0}}
