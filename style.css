@@ -233,3 +233,17 @@ body{background:#fff}body::before{opacity:.06}.nav{background:#102b24;color:#fff
 @media(max-width:760px){.field-notes{padding:47px 0 52px}.notes-layout{grid-template-columns:1fr;gap:25px}.notes-title h2{font-size:clamp(65px,16vw,96px)}.notes-title>p:not(.eyebrow){font-size:14px;margin-top:15px}.notes-sheet{padding:15px 16px}.notes-sheet-body{grid-template-columns:62px minmax(0,1fr);gap:14px;min-height:150px}.notes-sheet-top,.notes-sheet-foot{font-size:9px}.nav nav a{white-space:nowrap}.nav nav{gap:9px}}
 @media(max-width:375px){.nav nav{gap:6px;font-size:10px}.nav{padding-inline:10px;gap:6px}.nav .wordmark{font-size:18px}.nav .wordmark img{width:19px}}
 @media(prefers-reduced-motion:reduce){.notes-illustration{transition:none!important;transform:none!important}}
+
+/* Karnataka heritage: an original, free-standing Gandaberunda motif, not the official state seal. */
+.heritage-portrait .manga-ring{z-index:-1}
+.heritage-portrait .ring-core{background:radial-gradient(circle,#f1f9f4 0%,#d8eee1 57%,#a8d8c2 100%);box-shadow:inset 0 0 0 1px #00815f25;animation:none;width:90%}
+.heritage-portrait .ring-lines{opacity:.28}
+.heritage-portrait .ring-orbit{opacity:.54;width:95%}
+.gandaberunda-mark{position:absolute;width:100%;height:100%;inset:0;color:#102b24;pointer-events:none;overflow:visible;opacity:.88;transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.gandaberunda-mark .gb-medallion{fill:none;stroke:#00815f;stroke-width:1.2;stroke-dasharray:3 8;opacity:.55}
+.gandaberunda-mark .gb-main{fill:#00815f;stroke:#102b24;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gandaberunda-mark .gb-feather-lines{fill:none;stroke:#e2f4e8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.87}
+.gandaberunda-mark .gb-eye{fill:#f7faf8;stroke:#102b24;stroke-width:1.1}
+.heritage-portrait:hover .gandaberunda-mark{transform:scale(1.025)}
+@media(max-width:760px){.heritage-portrait .ring-core{width:92%}.gandaberunda-mark{width:104%;inset:0 -2%}}
+@media(prefers-reduced-motion:reduce){.gandaberunda-mark{transition:none!important;transform:none!important}}
