@@ -9,7 +9,7 @@ stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const
 stage.addEventListener('pointerleave',reset);
 plate.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'){const r=plate.getBoundingClientRect();tilt((e.clientX-r.left-r.width/2)/(r.width/2),(e.clientY-r.top-r.height/2)/(r.height/2));plate.classList.add('dragging');}});
 plate.addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(reset,300);});plate.addEventListener('pointercancel',reset);
-plate.addEventListener('keydown',e=>{const directions={ArrowLeft:[-.7,0],ArrowRight:[.7,0],ArrowUp:[0,-.7],ArrowDown:[0,.7]};if(directions[e.key]){e.preventDefault();tilt(...directions[e.key]);}else if(e.key==='Escape')reset();});plate.addEventListener('blur',reset);
+plate.addEventListener('keydown',e=>{const directions={ArrowLeft:[-.7,0],ArrowRight:[.7,0],ArrowUp:[0,-.7],ArrowDown:[0,.7]};if(directions[e.key]&&!reduced.matches){e.preventDefault();tilt(...directions[e.key]);}else if(e.key==='Escape')reset();});plate.addEventListener('blur',reset);
 reduced.addEventListener('change',reset);
 const filters=document.querySelectorAll('[data-filter]');
 const projects=document.querySelectorAll('[data-category]');
@@ -26,7 +26,7 @@ let active=sections[0];for(const s of sections){if(s.getBoundingClientRect().top
 if(!reduced.matches){const hr=hero.getBoundingClientRect();hero.style.setProperty('--hero-scroll',clamp(-hr.top/hr.height,0,1).toFixed(3));const sr=scene.getBoundingClientRect();scene.style.setProperty('--scene-shift',clamp((view*.5-sr.top-sr.height*.5)/view,-1,1).toFixed(3));for(const p of projects){if(p.hidden)continue;const a=p.getBoundingClientRect();p.style.setProperty('--art-shift',clamp((view*.5-a.top-a.height*.5)/view,-1,1).toFixed(3));}}}
 function onScroll(){if(!scrollFrame)scrollFrame=requestAnimationFrame(paintScroll)}
 window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});onScroll();
-if(!reduced.matches&&'IntersectionObserver' in window){const targets=[...document.querySelectorAll('.section-head h2,.about h2,.proof h2,.footer h2,.notes-title h2,.notes-sheet,.skills-heading h2,.archive-head h3,.proof-copy,.metric,.about-copy,.project-info,.archive-row,.award-entry,.milestone,.contact-links,.project-art,.skill-panel')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target);}}),{threshold:.09});
+if(!reduced.matches&&'IntersectionObserver' in window){const targets=[...document.querySelectorAll('.section-head h2,.about h2,.proof h2,.footer h2,.notes-title h2,.notes-sheet,.lab-heading h2,.lab-card,.journey-heading h2,.skills-heading h2,.archive-head h3,.proof-copy,.metric,.about-copy,.project-info,.archive-row,.award-entry,.milestone,.contact-links,.project-art,.skill-panel')];const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('revealed');observer.unobserve(e.target);}}),{threshold:.09});
 targets.forEach((el,i)=>{el.classList.add(el.matches('h2,.archive-head h3')?'motion-wipe':el.matches('.project-art')?'ink-wipe':'motion-reveal');el.style.setProperty('--delay',(i%3*65)+'ms');observer.observe(el);});
 const countObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)return;e.target.dataset.counted='true';countObserver.unobserve(e.target);}),{threshold:.3});countObserver.observe(metric);
 reduced.addEventListener('change',e=>{if(e.matches){observer.disconnect();countObserver.disconnect();targets.forEach(el=>el.classList.add('revealed'));}});}
@@ -116,4 +116,67 @@ if(archiveToggle&&archiveCards.length>6){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)hide();});
  window.addEventListener('scroll',()=>{if(visible&&!pressed)updateTarget();},{passive:true});
  supported.addEventListener('change',hide);
+})();
+
+/* The lab uses deterministic browser-only illustrations; no real messages or claims leave this page. */
+(()=>{
+ const mesh=document.getElementById('mesh-demo'),agent=document.getElementById('agent-demo');
+ const relay=document.getElementById('mesh-relay'),meshRun=document.getElementById('mesh-run'),meshStatus=document.getElementById('mesh-status');
+ const evidence=document.getElementById('agent-evidence'),agentRun=document.getElementById('agent-run'),agentStatus=document.getElementById('agent-status');
+ if(!mesh||!agent||!relay||!meshRun||!evidence||!agentRun)return;
+ const nodes=Object.fromEntries([...mesh.querySelectorAll('[data-node]')].map(node=>[node.dataset.node,node]));
+ const checks=Object.fromEntries([...agent.querySelectorAll('[data-agent]')].map(node=>[node.dataset.agent,node]));
+ function pathToDestination(online){
+  const edges={A:['B'],B:['A','C'],C:['B','D'],D:['C']},queue=[['A']],visited=new Set(['A']);
+  while(queue.length){const path=queue.shift(),last=path[path.length-1];if(last==='D')return path;for(const next of edges[last]){if(online.has(next)&&!visited.has(next)){visited.add(next);queue.push([...path,next]);}}}
+  return null;
+ }
+ function scheduler(){
+  let version=0,timers=[];
+  return {cancel(){version++;timers.forEach(clearTimeout);timers=[];},run(tasks){const key=version;let offset=0;for(const [wait,work] of tasks){offset+=reduced.matches?0:wait;timers.push(setTimeout(()=>{if(key===version)work();},offset));}}};
+ }
+ const meshSchedule=scheduler(),agentSchedule=scheduler();
+ function resetMesh(){
+  meshSchedule.cancel();meshRun.disabled=false;
+  Object.values(nodes).forEach(n=>n.classList.remove('is-active','is-sent','is-ack','is-offline'));
+  nodes.C.classList.toggle('is-offline',!relay.checked);
+  nodes.C.querySelector('.relay-label').textContent=relay.checked?'Relay':'Offline';
+  meshStatus.textContent=relay.checked?'Ready. Send a sample message.':'Relay C is offline. Try sending a message.';
+ }
+ relay.addEventListener('change',resetMesh);
+ meshRun.addEventListener('click',()=>{
+  resetMesh();meshRun.disabled=true;
+  const route=pathToDestination(new Set(relay.checked?['A','B','C','D']:['A','B','D']));
+  nodes.A.classList.add('is-active');
+  if(!route){meshSchedule.run([[400,()=>{meshStatus.textContent='No route to D. Message pending until a relay returns.';meshRun.disabled=false;}] ]);return;}
+  meshStatus.textContent='Routing A → B → C → D…';
+  const tasks=route.slice(1).map((id,i)=>[450,()=>{nodes[route[i]].classList.add('is-sent');nodes[id].classList.add('is-active');meshStatus.textContent=id==='D'?'Receiver got the message. Waiting for end-to-end ACK…':'Forwarded to relay '+id+'…';}]);
+  tasks.push([500,()=>{Object.values(nodes).forEach(n=>n.classList.add('is-ack'));meshStatus.textContent='Delivered. Destination ACK received in this simulation.';meshRun.disabled=false;}]);
+  meshSchedule.run(tasks);
+ });
+ function resetAgent(){
+  agentSchedule.cancel();agentRun.disabled=false;
+  Object.values(checks).forEach(n=>n.classList.remove('is-active','is-done','is-flagged'));
+  agentStatus.textContent=evidence.checked?'Ready. Run a sample claim.':'Evidence missing. Run a sample claim.';
+ }
+ evidence.addEventListener('change',resetAgent);
+ agentRun.addEventListener('click',()=>{
+  resetAgent();agentRun.disabled=true;checks.input.classList.add('is-active');
+  agentStatus.textContent='Sample claim entered into workflow…';
+  const hasEvidence=evidence.checked;
+  agentSchedule.run([
+   [420,()=>{checks.input.classList.add('is-done');['documents','policy','evidence'].forEach(id=>checks[id].classList.add('is-active'));agentStatus.textContent='Parallel checks: documents, policy and evidence…';}],
+   [750,()=>{['documents','policy'].forEach(id=>checks[id].classList.add('is-done'));checks.evidence.classList.remove('is-active');checks.evidence.classList.add(hasEvidence?'is-done':'is-flagged');checks.review.classList.add('is-active');agentStatus.textContent=hasEvidence?'Sample checks complete. Preparing review…':'Evidence missing. Flagging for human review…';}],
+   [550,()=>{checks.review.classList.add('is-done');agentStatus.textContent=hasEvidence?'Ready for human review. No automated approval.':'Human review needed: missing evidence.';agentRun.disabled=false;}]
+  ]);
+ });
+ resetMesh();resetAgent();
+ const track=document.querySelector('.journey-track');
+ if(track&&!reduced.matches&&'IntersectionObserver' in window){
+  track.classList.add('journey-ready');
+  [...track.querySelectorAll('.journey-stop')].forEach((el,i)=>el.style.setProperty('--journey-delay',Math.min(i*90,450)+'ms'));
+  const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){track.classList.add('journey-visible');observer.disconnect();}},{threshold:.08});
+  observer.observe(track);
+  reduced.addEventListener('change',e=>{if(e.matches){track.classList.add('journey-visible');observer.disconnect();}});
+ }
 })();
