@@ -4,10 +4,55 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Rohan Halaj — backend developer, AI agent builder and open-source contributor from Karnataka, India.">
 <meta name="theme-color" content="#f7faf8"><title>Rohan Halaj — Developer</title>
+<style id="skeleton-critical">
+/* Critical loading styles are inline so the placeholder does not need its own request. */
+#portfolio-skeleton{display:none;position:fixed;inset:0;z-index:120;pointer-events:none;background:#f7faf8;color:#102b24;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .24s ease,visibility 0s linear .24s;font:12px/1.4 Arial,sans-serif}
+html.skeleton-loading #portfolio-skeleton{display:block;opacity:1;visibility:visible;transition:none}
+html.skeleton-ready #portfolio-skeleton{display:block}
+html.skeleton-ready #portfolio-skeleton .sk-block::after{animation:none}
+#portfolio-skeleton *,#portfolio-skeleton *::before,#portfolio-skeleton *::after{box-sizing:border-box}
+.sk-wrap{width:min(1160px,calc(100% - 88px));margin:0 auto}
+.sk-nav{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:14px;height:66px;padding:0 28px;background:#102b24;border-radius:44px}
+.sk-nav-center{display:flex;gap:16px;align-items:center}
+.sk-block{display:block;position:relative;overflow:hidden;background:#d7e8df;border-radius:7px}
+.sk-block::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,#fff9 47%,transparent 75%);transform:translateX(-100%);animation:sk-shimmer 1.5s ease-in-out infinite}
+.sk-nav .sk-block{background:#ffffff23}.sk-nav .sk-block::after{background:linear-gradient(100deg,transparent 20%,#ffffff2b 47%,transparent 75%)}
+.sk-logo{width:104px;height:24px;border-radius:6px}.sk-nav-center .sk-block{width:47px;height:10px;border-radius:10px}.sk-contact{width:92px;height:27px;border-radius:20px}
+.sk-hero{padding-top:34px}.sk-topline{display:flex;justify-content:space-between;align-items:center}.sk-topline .sk-block{height:10px;width:145px;border-radius:20px}
+.sk-small-heading{height:17px;width:95px;margin:26px 0 14px}
+.sk-name{display:grid;grid-template-columns:1fr 1fr;gap:17px;margin:0 0 13px}
+.sk-name .sk-block{height:clamp(68px,13vw,155px);border-radius:9px;background:#ccdfd3}
+.sk-main{display:grid;grid-template-columns:1fr 1.55fr .95fr;gap:12px;align-items:center;min-height:390px}
+.sk-left,.sk-right{display:grid;gap:12px}.sk-left .sk-title{height:32px;width:82%;background:#ccdfd3}.sk-left .sk-title:nth-child(2){width:73%}.sk-left .sk-title:nth-child(3){width:60%}.sk-left .sk-body{height:11px;width:82%;margin-top:4px}.sk-button{width:120px;height:35px;margin-top:14px;border-radius:22px;background:#b9dccc}
+.sk-portrait{height:clamp(295px,36vw,415px);position:relative;display:grid;place-items:center}
+.sk-portrait-ring{width:min(91%,380px);aspect-ratio:1;border-radius:50%;background:#c0e0d0;border:1px solid #accdbc}
+.sk-portrait-head{position:absolute;top:13%;width:30%;aspect-ratio:.85;border-radius:48% 48% 43% 43%;background:#a7cdbb}
+.sk-portrait-body{position:absolute;top:44%;bottom:3%;width:60%;border-radius:48% 48% 11% 11%;background:#a7cdbb}
+.sk-right .sk-ticket{height:42px;border-radius:8px;background:#c5dfd0}
+.sk-right .sk-ticket:nth-child(2){background:#b1d2c2}
+.sk-foot{display:flex;align-items:center;gap:13px;margin:0 0 23px}.sk-foot .sk-block:first-child{width:45px;height:9px}.sk-foot .sk-block:last-child{height:2px;flex:1;border-radius:2px}
+.sk-ribbon{height:56px;background:#102b24;width:106%;margin-left:-3%;transform:rotate(-1.9deg);display:flex;align-items:center;justify-content:center;gap:34px;box-shadow:0 4px 12px #102b2414}.sk-ribbon .sk-block{width:12%;height:13px;background:#ffffff22}.sk-ribbon .sk-block::after{background:linear-gradient(100deg,transparent 20%,#ffffff28 47%,transparent 75%)}
+@keyframes sk-shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@media(max-width:1000px){.sk-wrap{width:calc(100% - 54px)}.sk-main{min-height:320px}}
+@media(max-width:760px){.sk-wrap{width:calc(100% - 36px)}.sk-nav{height:56px;margin-top:7px;padding:0 15px;gap:8px}.sk-logo{width:69px;height:20px}.sk-nav-center{gap:8px}.sk-nav-center .sk-block{width:30px;height:8px}.sk-contact{display:none}.sk-topline .sk-block{width:95px;height:8px}.sk-hero{padding-top:24px}.sk-small-heading{height:13px;width:72px;margin:18px 0 10px}.sk-name{gap:9px;margin-bottom:8px}.sk-name .sk-block{height:clamp(52px,14vw,100px);border-radius:5px}.sk-main{grid-template-columns:1fr;gap:12px;min-height:0}.sk-portrait{grid-row:1;height:clamp(230px,75vw,360px);max-width:400px;width:100%;margin:auto}.sk-portrait-ring{width:min(78%,290px)}.sk-portrait-head{width:23%}.sk-portrait-body{width:52%;bottom:4%}.sk-left{gap:8px}.sk-left .sk-title{height:25px;width:66%}.sk-left .sk-title:nth-child(2){width:60%}.sk-left .sk-title:nth-child(3){display:none}.sk-left .sk-body{height:9px;width:58%}.sk-button{height:29px;width:95px;margin-top:4px}.sk-right{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:5px}.sk-right .sk-ticket{height:30px}.sk-foot{margin:17px 0}.sk-ribbon{height:42px;gap:14px}}
+@media(prefers-reduced-motion:reduce){.sk-block::after{animation:none}.sk-block{animation:none}#portfolio-skeleton{transition:none}}
+</style>
+<script>
+/* Resolve on actual page resources; the fallback ensures a failed asset cannot trap visitors. */
+(function(){
+ var root=document.documentElement,done=false,deadline;
+ function finish(){if(done)return;done=true;clearTimeout(deadline);root.classList.remove('skeleton-loading');root.classList.add('skeleton-ready');setTimeout(function(){var skeleton=document.getElementById('portfolio-skeleton');if(skeleton)skeleton.remove();root.classList.remove('skeleton-ready');},260);}
+ root.classList.add('skeleton-loading');
+ deadline=setTimeout(finish,4000);
+ function loaded(){try{if(document.fonts&&document.fonts.ready){document.fonts.ready.then(finish,finish);}else{finish();}}catch(error){finish();}}
+ if(document.readyState==='complete'){loaded();}else{window.addEventListener('load',loaded,{once:true});}
+ window.addEventListener('pageshow',function(event){if(event.persisted)finish();});
+})();
+</script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anton.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="assets/fonts/manrope.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="style.css?v=17"><script defer src="script.js?v=17"></script>
 </head>
-<body><div class="reading-progress" aria-hidden="true"><span></span></div>
+<body><div id="portfolio-skeleton" aria-hidden="true"><div class="sk-wrap"><div class="sk-nav"><span class="sk-block sk-logo"></span><div class="sk-nav-center"><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span></div><span class="sk-block sk-contact"></span></div><div class="sk-hero"><div class="sk-topline"><span class="sk-block"></span><span class="sk-block"></span></div><span class="sk-block sk-small-heading"></span><div class="sk-name"><span class="sk-block"></span><span class="sk-block"></span></div><div class="sk-main"><div class="sk-left"><span class="sk-block sk-title"></span><span class="sk-block sk-title"></span><span class="sk-block sk-title"></span><span class="sk-block sk-body"></span><span class="sk-block sk-body"></span><span class="sk-block sk-button"></span></div><div class="sk-portrait"><span class="sk-block sk-portrait-ring"></span><span class="sk-block sk-portrait-head"></span><span class="sk-block sk-portrait-body"></span></div><div class="sk-right"><span class="sk-block sk-ticket"></span><span class="sk-block sk-ticket"></span><span class="sk-block sk-ticket"></span></div></div><div class="sk-foot"><span class="sk-block"></span><span class="sk-block"></span></div></div></div><div class="sk-ribbon"><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span></div></div><div class="reading-progress" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav wrap"><a class="wordmark" href="#top" aria-label="Rohan Halaj home"><img src="assets/mark.svg" alt="">rohan<span>.</span></a><nav aria-label="Main navigation"><a href="#work">Work</a><a href="#open-source">Open source</a><a href="#about">About</a><a href="#awards" class="awards-nav">Awards</a><a href="#notes" class="notes-nav">Notes</a></nav><a class="nav-contact" href="#contact">Say hello <span>↗</span></a></header>
 <main id="main">
