@@ -328,3 +328,10 @@ body::before{display:none}
 .manga-hero.motion-offscreen .ring-orbit,.manga-hero.motion-offscreen .ring-core,.manga-hero.motion-offscreen .manga-spark,.manga-hero.motion-offscreen .floating-leaves i,.ticker.motion-offscreen .ticker-track{animation-play-state:paused!important}
 html.page-background .ring-orbit,html.page-background .ring-core,html.page-background .manga-spark,html.page-background .floating-leaves i,html.page-background .ticker-track{animation-play-state:paused!important}
 @media print{.defer-stage{content-visibility:visible!important;contain-intrinsic-block-size:none!important}.motion-reveal,.motion-wipe,.ink-wipe,.journey-card,.journey-time,.journey-node i{opacity:1!important;transform:none!important;translate:none!important;animation:none!important}.pointer-halo,#portfolio-skeleton{display:none!important}}
+
+/* A direct, same-origin download; the PDF is not fetched until a visitor chooses it. */
+.hero-main .actions .resume-download{display:inline-flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid #00815f;border-radius:4px;color:#00815f;background:#fff;padding:10px 13px;min-height:42px;font:700 12px/1.25 var(--sans);transition:background .25s,color .25s,translate .25s;white-space:nowrap}
+.hero-main .actions .resume-download:hover,.hero-main .actions .resume-download:focus-visible{background:#00815f;color:#fff;translate:0 -2px}
+.resume-download svg{transition:translate .25s;flex-shrink:0}.resume-download:hover svg{translate:0 2px}
+@media(max-width:760px){.hero-main .actions .resume-download{min-height:39px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){.resume-download,.resume-download svg{transition:none!important;translate:none!important}}
