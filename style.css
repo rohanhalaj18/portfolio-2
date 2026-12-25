@@ -337,3 +337,7 @@ html.page-background .ring-orbit,html.page-background .ring-core,html.page-backg
 .gb-model.gb-ready img{opacity:0;transition:opacity .28s ease}
 @media(max-width:760px){.gb-model{inset:-5% -6%}}
 @media(prefers-reduced-motion:reduce){.gb-model canvas{display:none}.gb-model.gb-ready img{opacity:1;transition:none}}
+
+/* Keep the same model visible and subtly interactive on non-WebGL devices. */
+.gb-model img{filter:saturate(1.18) brightness(.79);transition:opacity .28s ease,transform .6s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.heritage-portrait:hover .gb-model:not(.gb-ready) img{transform:perspective(900px) rotateY(-7deg) rotateX(2deg) scale(1.015)}}

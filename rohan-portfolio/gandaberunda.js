@@ -4,9 +4,10 @@
   const layer = document.querySelector('.gb-model');
   const stage = layer?.closest('.portrait-stage');
   const canvas = layer?.querySelector('canvas');
-  if (!stage || !canvas || !window.WebGL2RenderingContext || !window.DecompressionStream) return;
+  if (!stage || !canvas) return;
+  if (!window.WebGL2RenderingContext || !window.DecompressionStream) {layer.dataset.modelState='unsupported';return;}
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduced.matches || navigator.connection?.saveData) return;
+  if (reduced.matches || navigator.connection?.saveData) {layer.dataset.modelState='poster-preferred';return;}
   let started = false, ready = false, visible = true, raf = 0, tx = 0, ty = 0, rx = 0, ry = 0;
   let gl, render, observer;
   const source = new URL('assets/gandaberunda.glb.gz?v=1', document.baseURI);
@@ -18,10 +19,10 @@
   };
   async function start() {
     if (started || !visible || document.hidden || reduced.matches) return;
-    started = true;
+    started = true; layer.dataset.modelState='loading';
     try {
       gl = canvas.getContext('webgl2', {alpha:true, antialias:true, depth:true, powerPreference:'low-power', preserveDrawingBuffer:false});
-      if (!gl) return;
+      if (!gl) {layer.dataset.modelState='webgl-unavailable'; return;}
       const response = await fetch(source);
       if (!response.ok) throw Error('model unavailable');
       let raw = await response.arrayBuffer();
@@ -87,12 +88,12 @@
         gl.uniform2f(scale,2*unit/w,2*unit/h);gl.uniform2f(rotation,rx,ry);
         gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_INT,0);
       };
-      ready=true;render();layer.classList.add('gb-ready');
+      ready=true;render();layer.classList.add('gb-ready');layer.dataset.modelState='ready';
       if ('ResizeObserver' in window) {observer=new ResizeObserver(schedule);observer.observe(layer);}
       schedule();
     } catch (error) {
       // Keep the already-rendered poster usable on unavailable/low-power hardware.
-      ready=false;layer.classList.remove('gb-ready');
+      ready=false;layer.classList.remove('gb-ready');layer.dataset.modelState='fallback';console.warn('Gandaberunda 3D fallback:',error.message);
     }
   }
   function schedule(){if(!raf&&ready&&visible&&!document.hidden)raf=requestAnimationFrame(frame);}
@@ -113,7 +114,7 @@
   },{passive:true});
   stage.addEventListener('pointerleave',reset,{passive:true});
   stage.addEventListener('pointerdown',()=>{if(!started)start();},{passive:true});
-  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;layer.classList.remove('gb-ready');observer?.disconnect();});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;layer.classList.remove('gb-ready');layer.dataset.modelState='context-lost';observer?.disconnect();});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(!started)start();else schedule();}});
   reduced.addEventListener?.('change',()=>{if(reduced.matches){tx=ty=0;layer.classList.remove('gb-ready');}else if(ready){layer.classList.add('gb-ready');schedule();}else if(!started)start();});
   const idleStart=()=>{if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:1500});else setTimeout(start,700);};
