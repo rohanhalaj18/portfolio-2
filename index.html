@@ -38,19 +38,34 @@ html.skeleton-ready #portfolio-skeleton .sk-block::after{animation:none}
 @media(prefers-reduced-motion:reduce){.sk-block::after{animation:none}.sk-block{animation:none}#portfolio-skeleton{transition:none}}
 </style>
 <script>
-/* Resolve on actual page resources; the fallback ensures a failed asset cannot trap visitors. */
+/* Release the page on essential hero readiness, not on decorative images or fonts. */
 (function(){
- var root=document.documentElement,done=false,deadline;
- function finish(){if(done)return;done=true;clearTimeout(deadline);root.classList.remove('skeleton-loading');root.classList.add('skeleton-ready');setTimeout(function(){var skeleton=document.getElementById('portfolio-skeleton');if(skeleton)skeleton.remove();root.classList.remove('skeleton-ready');},260);}
+ var root=document.documentElement,done=false,deadline,heroWait;
+ var picture=new Image();
+ picture.fetchPriority='high';
+ window.__portfolioPortraitReady=new Promise(function(resolve){
+   picture.onload=function(){
+     if(typeof picture.decode==='function'){picture.decode().then(function(){resolve(picture);},function(){resolve(picture);});}
+     else resolve(picture);
+   };
+   picture.onerror=function(){resolve(null);};
+   picture.src='assets/portrait.webp?v=2';
+ });
+ function finish(){
+   if(done)return;done=true;clearTimeout(deadline);clearTimeout(heroWait);
+   window.dispatchEvent(new Event('portfolio:hero-ready'));
+   root.classList.remove('skeleton-loading');root.classList.add('skeleton-ready');
+   setTimeout(function(){var skeleton=document.getElementById('portfolio-skeleton');if(skeleton)skeleton.remove();root.classList.remove('skeleton-ready');},260);
+ }
  root.classList.add('skeleton-loading');
- deadline=setTimeout(finish,4000);
- function loaded(){try{if(document.fonts&&document.fonts.ready){document.fonts.ready.then(finish,finish);}else{finish();}}catch(error){finish();}}
- if(document.readyState==='complete'){loaded();}else{window.addEventListener('load',loaded,{once:true});}
+ deadline=setTimeout(finish,2200);
+ function loaded(){heroWait=setTimeout(finish,700);window.__portfolioPortraitReady.then(finish,finish);}
+ if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loaded,{once:true});}else{loaded();}
  window.addEventListener('pageshow',function(event){if(event.persisted)finish();});
 })();
 </script>
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/fonts/manrope.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/portrait.webp?v=2" as="image" fetchpriority="high"><link rel="stylesheet" href="style.css?v=22"><script defer src="script.js?v=18"></script><script defer src="gandaberunda.js?v=2"></script>
+<link rel="preload" href="assets/fonts/anton.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/fonts/manrope.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="assets/portrait.webp?v=2" as="image" fetchpriority="high"><link rel="stylesheet" href="style.css?v=23"><script defer src="script.js?v=18"></script><script defer src="gandaberunda.js?v=2"></script><script defer src="portrait-assembly.js?v=1"></script>
 </head>
 <body><div id="portfolio-skeleton" aria-hidden="true"><div class="sk-wrap"><div class="sk-nav"><span class="sk-block sk-logo"></span><div class="sk-nav-center"><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span></div><span class="sk-block sk-contact"></span></div><div class="sk-hero"><div class="sk-topline"><span class="sk-block"></span><span class="sk-block"></span></div><span class="sk-block sk-small-heading"></span><div class="sk-name"><span class="sk-block"></span><span class="sk-block"></span></div><div class="sk-main"><div class="sk-left"><span class="sk-block sk-title"></span><span class="sk-block sk-title"></span><span class="sk-block sk-title"></span><span class="sk-block sk-body"></span><span class="sk-block sk-body"></span><span class="sk-block sk-button"></span></div><div class="sk-portrait"><span class="sk-block sk-portrait-ring"></span><span class="sk-block sk-portrait-head"></span><span class="sk-block sk-portrait-body"></span></div><div class="sk-right"><span class="sk-block sk-ticket"></span><span class="sk-block sk-ticket"></span><span class="sk-block sk-ticket"></span></div></div><div class="sk-foot"><span class="sk-block"></span><span class="sk-block"></span></div></div></div><div class="sk-ribbon"><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span><span class="sk-block"></span></div></div><div class="reading-progress" aria-hidden="true"><span></span></div>
 <a class="skip" href="#main">Skip to content</a>
