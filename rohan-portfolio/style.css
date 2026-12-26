@@ -330,12 +330,13 @@ html.page-background .ring-orbit,html.page-background .ring-core,html.page-backg
 @media(prefers-reduced-motion:reduce){.resume-download,.resume-download svg{transition:none!important;translate:none!important}}
 
 /* Background relief stays behind the existing tilted portrait. */
-.gb-model{position:absolute;inset:-7% -8%;display:grid;place-items:center;pointer-events:none;isolation:isolate}
+.gb-model{position:absolute;inset:-25% -21% -20%;display:grid;place-items:center;pointer-events:none;isolation:isolate}
 .gb-model img,.gb-model canvas{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
 .gb-model canvas{opacity:0;transition:opacity .28s ease}
 .gb-model.gb-ready canvas{opacity:1}
 .gb-model.gb-ready img{opacity:0;transition:opacity .28s ease}
-@media(max-width:760px){.gb-model{inset:-5% -6%}}
+@media(min-width:761px) and (max-width:1000px){.gb-model{inset:-20% -14% -16%}}
+@media(max-width:760px){.gb-model{inset:-19% auto -12%;left:50%;width:min(120%,calc(100vw - 14px));transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.gb-model canvas{display:none}.gb-model.gb-ready img{opacity:1;transition:none}}
 
 /* Keep the same model visible and subtly interactive on non-WebGL devices. */
